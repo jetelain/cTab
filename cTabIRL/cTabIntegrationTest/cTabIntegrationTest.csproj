@@ -20,7 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\cTabExtension\cTabExtension.csproj" />
-    <ProjectReference Include="..\cTabWebApp\cTabWebApp.csproj" />
+    <ProjectReference Include="..\..\cTabWebApp\cTabWebApp\cTabWebApp.csproj" />
   </ItemGroup>
 
   <ItemGroup>
