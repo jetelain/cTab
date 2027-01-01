@@ -26,17 +26,16 @@ if (isClass (configFile >> "CfgWeapons" >> "ACE_microDAGR")) then {
 GVAR(drawMainMapHandler) = -1;
 [QGVAR(drawMainMap), "CHECKBOX", [LLSTRING(drawMainMap), LLSTRING(drawMainMapDetails)], ["cTab", LLSTRING(mapCategory)], false, 0, {
 	if (!hasInterface) exitWith {};
-	if ( GVAR(drawMainMap) ) then {
+	params ["_value"];
+	INFO_3("_value=%1 drawMainMap=%2 drawMainMapHandler=%3",_value,GVAR(drawMainMap),GVAR(drawMainMapHandler));
+	if (_value && GVAR(drawMainMapHandler) == -1) then {
 		GVAR(drawMainMapHandler) = (findDisplay 12 displayCtrl 51) ctrlAddEventHandler ["draw", { 
 			params ["_ctrl"];
-			private _visBounds = [_ctrl] call cTab_fnc_ctrlMapVisibleBounds;
-			[_ctrl,false,_visBounds] call cTab_fnc_drawUserMarkers;
-			[_ctrl,0,_visBounds] call cTab_fnc_drawBftMarkers;
+			if ( GVAR(drawMainMap) ) then {
+				private _visBounds = [_ctrl] call cTab_fnc_ctrlMapVisibleBounds;
+				[_ctrl,false,_visBounds] call cTab_fnc_drawUserMarkers;
+				[_ctrl,0,_visBounds] call cTab_fnc_drawBftMarkers;
+			};
 		 }];
-	} else {
-		if ( GVAR(drawMainMapHandler) != -1 ) then {
-			(findDisplay 12 displayCtrl 51) ctrlRemoveEventHandler ["draw", GVAR(drawMainMapHandler)];
-			GVAR(drawMainMapHandler) = -1;
-		};
 	};
 }, false] call CBA_fnc_addSetting;
